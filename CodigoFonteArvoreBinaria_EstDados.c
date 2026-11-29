@@ -49,18 +49,18 @@ No *remover(No *raiz, int chave) {
     } else if (chave > raiz->chave) {
         raiz->dir = remover(raiz->dir, chave);
     } else {
-        //nó folha
+        //nÃ³ folha
         if (raiz->esq == NULL && raiz->dir == NULL) {
             free(raiz);
             return NULL;
         }
-        //nó com um filho
+        //nÃ³ com um filho
         if (raiz->esq == NULL || raiz->dir == NULL) {
             No *filho = (raiz->esq != NULL) ? raiz->esq : raiz->dir;
             free(raiz);
             return filho;
         }
-        //nó com dois filhos
+        //nÃ³ com dois filhos
         No *sucessor = minimo(raiz->dir);
         raiz->chave = sucessor->chave;
         raiz->dir = remover(raiz->dir, sucessor->chave);
@@ -135,5 +135,3 @@ int main(void) {
     raiz = NULL;
     return 0;
 }
-
-
